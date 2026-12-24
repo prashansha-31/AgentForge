@@ -1,4 +1,15 @@
+# Netlify configuration for AgentForge (monorepo root)
+[build]
+  base = "apps/web"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback so React Router handles client-side routes
 [[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200
+
